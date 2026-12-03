@@ -186,6 +186,7 @@ class nvKeyboardSetup(ConfigListScreen, Screen):
         # value-less rows that run something on OK
         self.actionInstallLanguage = ConfigNothing()
         self.actionClearHistory = ConfigNothing()
+        self.actionClearHistoryItem = ConfigNothing()
         self.list = []
         ConfigListScreen.__init__(self, self.list, session=session, on_change=self.changedEntry)
         # "ok" goes to keyActionRow first; for the other rows it returns 0 and
@@ -237,7 +238,8 @@ class nvKeyboardSetup(ConfigListScreen, Screen):
     def createConfigList(self):
         # action rows (OK) on top, then all settings
         self.list = [getConfigListEntry(_("Install language") + ' ...', self.actionInstallLanguage),
-                     getConfigListEntry(_("Clear search history") + ' ...', self.actionClearHistory)]
+                     getConfigListEntry(_("Clear search history") + ' ...', self.actionClearHistory),
+                     getConfigListEntry(_("Clear search item") + ' ...', self.actionClearHistoryItem)]
         for text, element in settingRows():
             if element is config.NewVirtualKeyBoard.suggestionsprovider and not config.NewVirtualKeyBoard.showsuggestion.value:
                 continue
@@ -251,6 +253,8 @@ class nvKeyboardSetup(ConfigListScreen, Screen):
             self.installLanguage()
         elif current and current[1] is self.actionClearHistory:
             self.clearHistory()
+        elif current and current[1] is self.actionClearHistoryItem:
+            self.clearHistoryItem()
         else:
             return 0
 
@@ -326,6 +330,10 @@ class nvKeyboardSetup(ConfigListScreen, Screen):
             self.keyboard.clearSearchHistory()
         else:
             SearchHistory().clear()
+
+    def clearHistoryItem(self):
+        if self.keyboard is not None:
+            self.keyboard.clearhistoryitem()
 
     # ---- online update ----------------------------------------------------------------
 

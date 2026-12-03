@@ -1156,6 +1156,24 @@ class NewVirtualKeyBoard(Screen, SuggestionsFetcher, AsciiKeyboardMode):
         self.searchHistoryList = []
         self['historyList'].setList([])
 
+    def clearhistoryitem(self):
+        if os.path.exists(hfile):
+            index = self["historyList"].getCurrentIndex()
+            with open(hfile, "r") as readHistory:
+                history = readHistory.readlines()
+            print(len(history))
+            if len(history) == 1:
+                self.clearSearchHistory()
+                self['historyList'].setList([])
+                return
+            if 0 <= index < len(history):
+                del history[index]
+            with open(hfile, "w") as writeHistory:
+                writeHistory.writelines(history)
+            self.searchHistoryList = self.history.entries()
+            self['historyList'].setList([(x,) for x in self.searchHistoryList])
+        return
+
     # ---- settings and help ------------------------------------------------------------
 
     def showSettings(self):
